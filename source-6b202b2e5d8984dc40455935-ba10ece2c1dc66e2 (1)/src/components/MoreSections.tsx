@@ -107,7 +107,7 @@ export function AboutArusha() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">
           <div className="reveal relative overflow-hidden rounded-[1.75rem] lg:col-span-5 lg:row-span-2">
-            <img src={img('guide.jpg', 900)} srcSet={srcSet('guide.jpg', [500, 900, 1200])} sizes="(min-width:1024px) 40vw, 100vw" alt="A smiling Jerry Africa safari guide with binoculars beside a Land Cruiser at golden hour" loading="lazy" className="h-full min-h-[26rem] w-full object-cover" />
+            <img src={img('director.jpg', 900)} srcSet={srcSet('director.jpg', [500, 900, 1200])} sizes="(min-width:1024px) 40vw, 100vw" alt="Jerry, founder of Jerry Africa, standing arms folded in front of the company’s green safari Land Cruisers" loading="lazy" className="h-full min-h-[26rem] w-full object-cover object-[50%_15%]" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 to-transparent p-6 pt-24 text-sand sm:p-8">
               <p className="font-brush text-2xl text-amber-300">Karibu sana!</p>
               <p className="mt-1 max-w-sm text-sm text-sand/85">

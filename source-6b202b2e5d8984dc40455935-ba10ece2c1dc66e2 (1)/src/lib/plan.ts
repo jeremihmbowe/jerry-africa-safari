@@ -26,10 +26,10 @@ export function onPlanTrip(handler: (preset: PlanPreset) => void) {
 }
 
 const dailyRate: Record<TourType, number> = {
-  'Budget Camping': 228,
-  'Private Safari': 347,
-  'Luxury Lodge': 716,
-  'Kilimanjaro Climb': 338,
+  'Budget Camping': 251,
+  'Private Safari': 382,
+  'Luxury Lodge': 788,
+  'Kilimanjaro Climb': 372,
 }
 
 const destinationFactor: Record<Destination, number> = {
