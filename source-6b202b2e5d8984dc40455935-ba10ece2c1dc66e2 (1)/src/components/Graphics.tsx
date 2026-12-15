@@ -1,5 +1,4 @@
 import type { SVGProps } from 'react'
-import { img } from '../lib/img'
 
 type P = SVGProps<SVGSVGElement>
 
@@ -27,23 +26,17 @@ export function LogoMark(props: P) {
 }
 
 export function Logo({ light = true }: { light?: boolean }) {
-  // The logo artwork has a white background: on dark surfaces it sits in a soft
-  // white badge; on light surfaces it multiplies straight into the background.
   return (
-    <span
-      className={`flex h-11 shrink-0 items-center ${
-        light ? 'rounded-xl bg-white px-2 shadow-[0_6px_18px_-10px_rgba(0,0,0,0.6)] ring-1 ring-black/5' : ''
-      }`}
-    >
-      <img
-        src={img('logo.jpg', 180)}
-        srcSet={`${img('logo.jpg', 180)} 1x, ${img('logo.jpg', 360)} 2x`}
-        alt="Jerry Africa"
-        width={65}
-        height={36}
-        decoding="async"
-        className="block h-9 w-auto mix-blend-multiply"
-      />
+    <span className="flex items-center gap-2.5">
+      <LogoMark className="h-11 w-11 shrink-0" />
+      <span className="leading-none">
+        <span className={`font-display block text-[1.15rem] font-extrabold tracking-tight ${light ? 'text-sand' : 'text-acacia'}`}>
+          JERRY AFRICA
+        </span>
+        <span className="mt-1 block text-[0.6rem] font-semibold tracking-[0.28em] text-amber uppercase">
+          Arusha, Tanzania
+        </span>
+      </span>
     </span>
   )
 }
