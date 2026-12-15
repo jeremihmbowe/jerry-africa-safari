@@ -22,7 +22,7 @@ export const tours: Tour[] = [
     kicker: 'Signature Expedition',
     style: 'Private Safari',
     days: 7,
-    priceFrom: 3290,
+    priceFrom: 3619,
     image: 'serengeti.jpg',
     parks: ['Tarangire', 'Central Serengeti', 'Northern Serengeti', 'Ngorongoro'],
     summary:
@@ -48,7 +48,7 @@ export const tours: Tour[] = [
     kicker: 'Short on time',
     style: 'Private Safari',
     days: 4,
-    priceFrom: 1740,
+    priceFrom: 1914,
     image: 'ngorongoro.jpg',
     parks: ['Tarangire', 'Lake Manyara', 'Ngorongoro'],
     summary:
@@ -68,7 +68,7 @@ export const tours: Tour[] = [
     kicker: 'Lodges & sundowners',
     style: 'Luxury Lodge',
     days: 9,
-    priceFrom: 6480,
+    priceFrom: 7128,
     image: 'lodge.jpg',
     parks: ['Arusha NP', 'Tarangire', 'Ngorongoro', 'Serengeti'],
     summary:
@@ -89,7 +89,7 @@ export const tours: Tour[] = [
     kicker: 'Wild & honest',
     style: 'Budget Camping',
     days: 5,
-    priceFrom: 1180,
+    priceFrom: 1298,
     image: 'tarangire.jpg',
     parks: ['Tarangire', 'Serengeti', 'Ngorongoro'],
     summary:
@@ -126,7 +126,7 @@ export const climbRoutes: ClimbRoute[] = [
     success: 91.6,
     difficulty: 4,
     scenery: 5,
-    priceFrom: 2385,
+    priceFrom: 2624,
     note: 'Our most-booked route. Climb high, sleep low — great acclimatisation and the Barranco Wall scramble.',
     profile: [1800, 2835, 3750, 3960, 4600, 5895, 3100, 1640],
   },
@@ -137,7 +137,7 @@ export const climbRoutes: ClimbRoute[] = [
     success: 95.2,
     difficulty: 3,
     scenery: 5,
-    priceFrom: 2890,
+    priceFrom: 3179,
     note: 'Quiet western approach through rainforest and the Shira Plateau. Highest summit success we record.',
     profile: [2100, 2780, 3500, 3840, 3960, 4040, 4600, 5895, 3100],
   },
@@ -148,7 +148,7 @@ export const climbRoutes: ClimbRoute[] = [
     success: 78.4,
     difficulty: 3,
     scenery: 3,
-    priceFrom: 1960,
+    priceFrom: 2156,
     note: 'The only route with hut accommodation. Gentler gradient, but fewer days to acclimatise.',
     profile: [1840, 2720, 3720, 3720, 4700, 5895, 2720, 1840],
   },
@@ -159,24 +159,24 @@ export const climbRoutes: ClimbRoute[] = [
     success: 88.9,
     difficulty: 3,
     scenery: 4,
-    priceFrom: 2440,
+    priceFrom: 2684,
     note: 'Approaches from the dry northern side near Kenya — the best choice in rainy months.',
     profile: [1950, 2600, 3450, 3600, 4330, 4720, 5895, 3720, 1840],
   },
 ]
 
 export const dayTrips = [
-  { name: 'Arusha National Park', time: 'Full day', price: 245, image: 'arusha.jpg', blurb: 'Giraffe and buffalo under Mount Meru, canoeing on Momella Lakes and a walking safari with a ranger.' },
-  { name: 'Materuni Waterfalls & Coffee Tour', time: '8 hours', price: 139, image: 'daytrip.jpg', blurb: 'Hike to an 80-metre waterfall on Kilimanjaro’s slopes, then roast and grind coffee with a Chagga family.' },
-  { name: 'Tarangire Day Safari', time: '10 hours', price: 310, image: 'tarangire.jpg', blurb: 'Two hours from Arusha to the elephant kingdom. Picnic lunch under a baobab.' },
-  { name: 'Ngorongoro Crater Day', time: '12 hours', price: 455, image: 'ngorongoro.jpg', blurb: 'The world’s largest intact caldera in one unforgettable, early-start day.' },
-  { name: 'Maasai Market & Arusha Town', time: 'Half day', price: 68, image: 'market.jpg', blurb: 'Beadwork, kanga fabric and Tanzanite with a local who knows the fair prices.' },
+  { name: 'Arusha National Park', time: 'Full day', price: 270, image: 'arusha.jpg', blurb: 'Giraffe and buffalo under Mount Meru, canoeing on Momella Lakes and a walking safari with a ranger.' },
+  { name: 'Materuni Waterfalls & Coffee Tour', time: '8 hours', price: 153, image: 'daytrip.jpg', blurb: 'Hike to an 80-metre waterfall on Kilimanjaro’s slopes, then roast and grind coffee with a Chagga family.' },
+  { name: 'Tarangire Day Safari', time: '10 hours', price: 341, image: 'tarangire.jpg', blurb: 'Two hours from Arusha to the elephant kingdom. Picnic lunch under a baobab.' },
+  { name: 'Ngorongoro Crater Day', time: '12 hours', price: 501, image: 'ngorongoro.jpg', blurb: 'The world’s largest intact caldera in one unforgettable, early-start day.' },
+  { name: 'Maasai Market & Arusha Town', time: 'Half day', price: 75, image: 'market.jpg', blurb: 'Beadwork, kanga fabric and Tanzanite with a local who knows the fair prices.' },
 ]
 
 export const zanzibarPackages = [
-  { name: 'Stone Town & Nungwi', nights: 5, price: 1145, points: ['Spice farm & Stone Town walk', 'Beachfront hotel in Nungwi', 'Sunset dhow cruise'] },
-  { name: 'Safari + Zanzibar Combo', nights: 10, price: 4280, points: ['4-day private Serengeti & crater safari', 'Flight Arusha → Zanzibar included', '5 nights on Kendwa beach'] },
-  { name: 'Kilimanjaro, then the Beach', nights: 12, price: 4655, points: ['7-day Machame climb', 'Recovery night in Arusha', '4 nights at Paje, kite-surf optional'] },
+  { name: 'Stone Town & Nungwi', nights: 5, price: 1260, points: ['Spice farm & Stone Town walk', 'Beachfront hotel in Nungwi', 'Sunset dhow cruise'] },
+  { name: 'Safari + Zanzibar Combo', nights: 10, price: 4708, points: ['4-day private Serengeti & crater safari', 'Flight Arusha → Zanzibar included', '5 nights on Kendwa beach'] },
+  { name: 'Kilimanjaro, then the Beach', nights: 12, price: 5121, points: ['7-day Machame climb', 'Recovery night in Arusha', '4 nights at Paje, kite-surf optional'] },
 ]
 
 export const fleetFeatures = [
