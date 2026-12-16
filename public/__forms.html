@@ -2,23 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Product enquiry registration</title>
+    <meta name="robots" content="noindex" />
+    <title>Jerry Africa form registration</title>
   </head>
   <body>
-    <form
-      name="product-enquiry"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      hidden
-    >
-      <input type="hidden" name="form-name" value="product-enquiry" />
-      <input name="subject" />
-      <input name="product-id" />
-      <input name="product-name" />
-      <input name="name" />
+    <!--
+      Static registration for the JavaScript-rendered forms so Netlify Forms
+      detects them at deploy time. Field names must match the components exactly:
+      safari-planner -> src/components/PlannerForm.tsx
+      contact        -> src/components/MoreSections.tsx
+    -->
+    <form name="safari-planner" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="safari-planner" />
+      <input name="name" type="text" />
       <input name="email" type="email" />
+      <input name="whatsapp" type="tel" />
+      <textarea name="notes"></textarea>
+      <input type="hidden" name="subject" />
+      <input type="hidden" name="tour" />
+      <select name="destination">
+        <option>Serengeti</option>
+      </select>
+      <input type="hidden" name="tour-type" />
+      <input name="travel-date" type="month" />
+      <input name="duration-days" type="range" />
+      <input type="hidden" name="adults" />
+      <input type="hidden" name="children" />
+      <input type="hidden" name="estimate" />
+      <input name="bot-field" />
+    </form>
+
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <select name="interest">
+        <option>Safari Tours</option>
+      </select>
       <textarea name="message"></textarea>
+      <input type="hidden" name="subject" />
       <input name="bot-field" />
     </form>
   </body>
