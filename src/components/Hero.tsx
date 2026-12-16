@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { img, srcSet } from '../lib/img'
 import { site, whatsappLink } from '../data/site'
 import { PlannerForm } from './PlannerForm'
@@ -16,6 +17,7 @@ export function Hero() {
           className="slowzoom h-full w-full object-cover object-[70%_center]"
           fetchPriority="high"
         />
+        <HeroVideo />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-charcoal/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-acacia-900 via-transparent to-charcoal/40" />
         <div className="topo absolute inset-0 opacity-60 mix-blend-screen" />
@@ -70,5 +72,76 @@ export function Hero() {
       </a>
       <span className="sr-only">{site.tagline}</span>
     </section>
+  )
+}
+
+/**
+ * Externally hosted, royalty-free Mixkit clip ("Herd of African elephants walking on the savanna"),
+ * served from Mixkit's CDN so it never counts against Netlify deploy size or bandwidth.
+ * Phones get the ~2 MB 360p file; larger screens get the 720p file, which streams progressively.
+ */
+const HERO_VIDEO = {
+  small: 'https://assets.mixkit.co/videos/11062/11062-360.mp4',
+  large: 'https://assets.mixkit.co/videos/11062/11062-720.mp4',
+}
+
+type NetworkInfo = { saveData?: boolean; effectiveType?: string }
+
+/**
+ * Full-bleed looping background video layered over the hero photo, which stays as the poster/fallback.
+ * The video only mounts in the browser, and is skipped for reduced-motion, Data Saver, or 2G connections.
+ * It fades in only once it is actually playing, so when autoplay is blocked (e.g. iOS Low Power Mode)
+ * the photo simply remains.
+ */
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [src, setSrc] = useState<string | null>(null)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const conn = (navigator as Navigator & { connection?: NetworkInfo }).connection
+    const slow = !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType ?? ''))
+    if (reduceMotion || slow) return
+    setSrc(window.matchMedia('(min-width: 1024px)').matches ? HERO_VIDEO.large : HERO_VIDEO.small)
+  }, [])
+
+  useEffect(() => {
+    const video = ref.current
+    if (!src || !video) return
+    video.muted = true
+    const tryPlay = () => video.play().catch(() => undefined)
+    tryPlay()
+    // Pause while the hero is scrolled out of view to save battery and CPU.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) tryPlay()
+      else video.pause()
+    })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [src])
+
+  if (!src) return null
+
+  return (
+    <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`}>
+      <video
+        ref={ref}
+        src={src}
+        poster={img('hero.jpg', 1280)}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
+        tabIndex={-1}
+        onPlaying={() => setPlaying(true)}
+        className="h-full w-full object-cover object-[60%_center]"
+      />
+      {/* Extra dark tint so the hero copy keeps strong contrast over moving footage */}
+      <div className="absolute inset-0 bg-charcoal/35" />
+    </div>
   )
 }
